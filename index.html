@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy birthday, Rishika</title>
-<meta name="claude:search" content="An animated birthday surprise website in pink. A retro pop-up window asks to open the surprise, a falling heart grows into a tree of pink hearts, a cake with number candles can be blown out, a carousel lists kind reasons, an envelope opens into a letter and fireworks close the show. Rose petals fall throughout and a music-box birthday tune plays. Like an interactive e-card or birthday surprise page.">
+<meta name="claude:search" content="An animated birthday surprise website in pink. A retro pop-up window asks to open the surprise, a falling heart grows into a tree of pink hearts, a cake with number candles can be blown out, a carousel lists kind reasons, six small envelopes open one by one into short letters, and fireworks close the show. Rose petals fall throughout and a music-box birthday tune plays. Like an interactive e-card or birthday surprise page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=VT323&display=swap" rel="stylesheet">
@@ -128,6 +128,30 @@ h2,h3{margin:.3em 0;line-height:1.15;text-wrap:balance}
 .wish{font-size:19px;max-width:40ch;margin:18px auto 0}
 .madeby{font:40px/1.1 "Great Vibes",cursive;color:var(--deep);margin:22px 0 0}
 .letter .sign{line-height:40px}
+.sub{margin:0 0 14px;color:#9a5470}
+.envs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:8px}
+.envs[hidden],#letRow[hidden]{display:none}
+.pick{background:none;border:0;padding:8px 4px;cursor:pointer;font:inherit;color:var(--ink);border-radius:12px;transition:transform .2s}
+.pick:hover{transform:translateY(-4px)}
+.pick:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.pick .env{width:100%;margin:0 0 8px;cursor:inherit}
+.pick:nth-child(2) .env{animation-delay:.4s}.pick:nth-child(3) .env{animation-delay:.8s}.pick:nth-child(4) .env{animation-delay:1.2s}.pick:nth-child(5) .env{animation-delay:1.6s}.pick:nth-child(6) .env{animation-delay:2s}
+.pick .e-paper{font-size:clamp(20px,4.5vw,26px)}
+.pick .e-seal{width:24px;height:24px;margin:-15px 0 0 -12px}
+.pick .num{display:block;font:19px/1 VT323,monospace;color:var(--deep)}
+.pick .lab{display:block;font-weight:800;font-size:15px;line-height:1.25;margin-top:3px}
+.pick{padding-top:20px}
+.pick .env.open .e-paper{transform:translateY(-26%)}
+.pick .env.open .e-flap{opacity:0;transition:transform .6s,opacity .35s .55s,z-index 0s .3s}
+.pick.read .num{color:var(--pink)}
+.pick.read .num::after{content:" \2665"}
+.letter{margin-top:4px}
+#lBody p{margin:0}
+.letter .mono{margin-bottom:0;line-height:32px}
+.letter .script{margin:0 0 4px}
+.letter .sign{font-size:30px;line-height:36px;margin:0 0 6px}
+.letter .row{margin-top:4px}
+@media(max-width:520px){.envs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* bouquets, dots, sound */
 .bq{position:fixed;bottom:-14px;width:clamp(110px,19vw,250px);z-index:3;pointer-events:none}
 .bq.l{left:-14px}.bq.r{right:-14px;transform:scaleX(-1)}
@@ -287,7 +311,7 @@ h2,h3{margin:.3em 0;line-height:1.15;text-wrap:balance}
     <span class="mono" id="count">1 of 6</span>
     <button class="icon" id="next" aria-label="Next reason"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7" fill="none" stroke="#3a0f20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    </div>
-   <div class="row"><button class="btn" id="to5">open your letter</button></div>
+   <div class="row"><button class="btn" id="to5">open your letters</button></div>
   </div>
  </div>
 </section>
@@ -297,23 +321,17 @@ h2,h3{margin:.3em 0;line-height:1.15;text-wrap:balance}
  <div class="win">
   <div class="bar"><i></i><i></i><i></i><span>for_rishika.txt</span></div>
   <div class="body">
-   <h2 class="serif big-q" id="letT">You've got mail. Tap to open</h2>
-   <button class="env" id="env" aria-label="Open the letter">
-    <div class="e-back"></div>
-    <div class="e-paper">for Rishika</div>
-    <div class="e-front"></div>
-    <div class="e-flap"></div>
-    <svg class="e-seal" viewBox="-1 -1 2 2"><use href="#lh" x="-1" y="-1" width="2" height="2" fill="#fff"/></svg>
-   </button>
-   <div class="letter" id="letter">
-    <p class="script">Dear Rishika,</p>
-    <p>Happy 19th birthday! I didn't want to send you just another "HBD" text, so I made you a whole little world instead.</p>
-    <p>You are one of those rare people who make ordinary days feel lighter. Thank you for the laughs, the random talks, the honest advice and for simply being you.</p>
-    <p>I hope nineteen brings you everything you've been wishing for: new adventures, big wins, way too much cake, and people who treat you as kindly as you treat everyone else.</p>
-    <p>Keep shining, keep laughing and never change. I'm really lucky to call you my friend.</p>
-    <p class="sign">your friend, always,<br>DD</p>
+   <h2 class="serif big-q" id="letT">You've got mail. Six little letters, just for you</h2>
+   <p class="sub" id="letS">Tap an envelope to open it</p>
+   <div class="envs" id="envs"></div>
+   <div class="letter" id="letter" aria-live="polite">
+    <p class="mono" id="lNum"></p>
+    <p class="script" id="lTtl"></p>
+    <div id="lBody"></div>
+    <p class="sign">DD</p>
+    <div class="row"><button class="btn ghost" id="lBack">all letters</button><button class="btn" id="lNext">next letter</button></div>
    </div>
-   <div class="row"><button class="btn" id="to6" hidden>one last thing</button></div>
+   <div class="row" id="letRow"><span class="mono" id="opened">0 of 6 opened</span><button class="btn" id="to6" hidden>see the last surprise</button></div>
   </div>
  </div>
 </section>
@@ -457,7 +475,27 @@ addEventListener('keydown',e=>{if(cur!==3)return;if(e.key==='ArrowRight')to(idx(
 $('#to5').onclick=()=>{chime();go(4)};
 
 /* scene 5: letter */
-$('#env').onclick=async()=>{const env=$('#env');if(env.classList.contains('open'))return;audio();chime();env.classList.add('open');await wait(1500);env.hidden=true;$('#letT').textContent='A little letter for you';$('#letter').classList.add('on');const r=$('#letter').getBoundingClientRect();burst(r.left+r.width/2,r.top+40,30,true,5,'heart');await wait(800);$('#to6').hidden=false};
+const L=[
+ ["open me first","Dear Rishika,",["Happy 19th birthday! I didn't want to send you just another \"HBD\" text, so I made you a whole little world instead.","There are six tiny letters in here. Open them all, no skipping."]],
+ ["about your hair","That hair though",["Long, brown and somehow always on point. Your hair has better days than most people do.","Honestly, shampoo brands should be paying you by now."]],
+ ["for the Mumbai girl","Hello, Mumbai",["Mumbai has the sea, the lights and the vada pav, and right now it also has you. Lucky city.","Go eat something amazing there today and count it as my treat, in spirit."]],
+ ["open when hungry","A birthday menu",["For someone who loves food as much as you do: cake for breakfast, cake for lunch and a little more cake after that.","Today calories don't count. That's the rule, and I made it."]],
+ ["about the specs","Specs on, brain on",["Those specs make you look like you're about to solve every problem in the room, and you probably could.","Medium height, maximum personality. Honestly, the perfect size."]],
+ ["open me last","Miss Nonchalant",["You act all nonchalant, like nothing really matters. But we both know you're the most chalant person ever, and you care a lot.","Never change. Keep laughing, keep eating good food and keep being you. I'm really lucky to call you my friend."]]
+];
+const envs=$('#envs'),letter=$('#letter'),read=new Set();let li=0;
+envs.innerHTML=L.map(([lab],i)=>`<button class="pick" data-i="${i}" aria-label="Open letter ${i+1}: ${lab}"><div class="env"><div class="e-back"></div><div class="e-paper">${i+1}</div><div class="e-front"></div><div class="e-flap"></div><svg class="e-seal" viewBox="-1 -1 2 2"><use href="#lh" x="-1" y="-1" width="2" height="2" fill="#fff"/></svg></div><span class="num">letter ${i+1}</span><span class="lab">${lab}</span></button>`).join('');
+const picks=$$('.pick');
+const showLetter=i=>{li=i;const[,t,b]=L[i];$('#lNum').textContent=`letter ${i+1} of ${L.length}`;$('#lTtl').textContent=t;$('#lBody').innerHTML=b.map(p=>`<p>${p}</p>`).join('');
+ $('#lNext').textContent=i<L.length-1?'next letter':'see the last surprise';
+ envs.hidden=true;$('#letRow').hidden=true;$('#letS').hidden=true;$('#letT').textContent='A little letter for you';letter.classList.remove('on');void letter.offsetWidth;letter.classList.add('on');
+ scenes[4].scrollTop=0;const r=letter.getBoundingClientRect();burst(r.left+r.width/2,r.top+40,26,true,5,'heart')};
+const updOpened=()=>{$('#opened').textContent=`${read.size} of ${L.length} opened`;$('#to6').hidden=read.size<L.length};
+const openEnv=async i=>{audio();chime();const p=picks[i],env=p.querySelector('.env');if(!read.has(i)){env.classList.add('open');read.add(i);p.classList.add('read');updOpened();await wait(1100)}showLetter(i)};
+picks.forEach(p=>p.onclick=()=>openEnv(+p.dataset.i));
+const backToAll=()=>{letter.classList.remove('on');envs.hidden=false;$('#letRow').hidden=false;$('#letS').hidden=false;$('#letT').textContent=read.size<L.length?"You've got mail. Six little letters, just for you":'All six opened! One more surprise is waiting';scenes[4].scrollTop=0};
+$('#lBack').onclick=()=>{chime(1);backToAll()};
+$('#lNext').onclick=()=>{if(li<L.length-1){backToAll();openEnv(li+1)}else{chime();confetti(RM?40:200);go(5)}};
 $('#to6').onclick=()=>{chime();confetti(RM?40:200);go(5)};
 
 /* scene 6: finale */
@@ -468,7 +506,7 @@ const N={years,days,hours:days*24};
 function countUp(){const els=$$('[data-n]'),t0=performance.now(),dur=RM?1:2200;const step=t=>{const e=Math.min(1,(t-t0)/dur),k=1-(1-e)**3;els.forEach(el=>{el.textContent=Math.round(N[el.dataset.n]*k).toLocaleString('en-IN')});if(e<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 $('#sing').onclick=()=>{song();confetti(RM?40:120)};
 $('#again').onclick=()=>{$('#cake').classList.remove('out');$('#blow').hidden=false;$('#to4').hidden=true;$('#cakeT').textContent='Close your eyes and make a wish';
- const env=$('#env');env.hidden=false;env.classList.remove('open');$('#letter').classList.remove('on');$('#to6').hidden=true;$('#letT').textContent="You've got mail. Tap to open";to(0);go(1);song()};
+ read.clear();picks.forEach(p=>{p.classList.remove('read');p.querySelector('.env').classList.remove('open')});updOpened();backToAll();to(0);go(1);song()};
 }
 </script>
 </body>
